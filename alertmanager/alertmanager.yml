@@ -1,0 +1,37 @@
+global:
+  resolve_timeout: 5m
+
+route:
+  group_by: ["alertname", "severity"]
+  group_wait: 10s
+  group_interval: 10s
+  repeat_interval: 1h
+  receiver: "default"
+
+receivers:
+  - name: "default"
+    # Cấu hình webhook (có thể thay bằng email, Slack, Telegram, etc.)
+    # webhook_configs:
+    #   - url: "http://your-webhook-url:5001/"
+    #     send_resolved: true
+
+    # Cấu hình gửi email
+    # email_configs:
+    #   - to: "your-email@example.com"
+    #     from: "alertmanager@example.com"
+    #     smarthost: "smtp.gmail.com:587"
+    #     auth_username: "your-email@gmail.com"
+    #     auth_password: "your-app-password"
+
+    # Cấu hình gửi Slack
+    # slack_configs:
+    #   - api_url: "https://hooks.slack.com/services/YOUR/SLACK/WEBHOOK"
+    #     channel: "#alerts"
+    #     send_resolved: true
+
+inhibit_rules:
+  - source_match:
+      severity: "critical"
+    target_match:
+      severity: "warning"
+    equal: ["alertname", "instance"]
